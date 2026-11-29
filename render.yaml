@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: shiv-eternal-within
+    name: her-little-corner
     runtime: node
     region: singapore
     plan: free
