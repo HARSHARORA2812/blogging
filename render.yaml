@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: shiv-eternal-within
+    runtime: node
+    region: singapore
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: shiv
