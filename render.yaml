@@ -3,6 +3,7 @@ services:
     name: shiv-eternal-within
     runtime: node
     region: singapore
+    plan: free
     buildCommand: npm ci && npm run build
     startCommand: npm start
     healthCheckPath: /api/health

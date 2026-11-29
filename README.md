@@ -15,11 +15,13 @@ npm run dev
 
 Keep `.env` private; Git ignores it. In Atlas, allow connections from the Render service's outbound IP ranges. The article API has no authentication, so protect the deployed site with an access layer before exposing it publicly.
 
-## Deploy on Render
+## Free deployment on Render
 
-The repository includes `render.yaml`. Push this project to a GitHub repository, then in Render choose **New → Blueprint** and connect that repository. Render will read the Blueprint, build the Vite site, and start the Express server.
+The repository includes `render.yaml`, configured for Render's free web-service plan. Create a free MongoDB Atlas cluster, then in Render choose **New → Blueprint** and connect this repository. Render will read the Blueprint, build the Vite site, and start the Express server.
 
-When prompted, enter `MONGODB_URI` as a secret environment value. Use the rotated database password, URL-encoded if it contains URI-reserved characters. The Blueprint sets `MONGODB_DB=shiv`; Render supplies `PORT`. Check the service's **Connect → Outbound** panel and add its IP ranges to the Atlas project's Network Access list. When `/api/health` reports healthy, open the Render URL.
+Set `MONGODB_URI` as a secret environment value in Render using the Atlas connection string. The Blueprint sets `MONGODB_DB=shiv`; Render supplies `PORT`. In Atlas, create a database user and allow the Render service's outbound IP ranges in the project's Network Access list. When `/api/health` reports healthy, open the Render URL.
+
+Free Render web services spin down after 15 minutes without traffic, so the first request after a pause can take about a minute. Their local filesystem is ephemeral; this app stores article data and photos in MongoDB Atlas so they persist across restarts. Free services are intended for testing and hobby projects, not production. Atlas free clusters have usage and configuration limits.
 
 The default `render.yaml` region is Singapore. To deploy in another Render region, change the `region` field before creating the service.
 
